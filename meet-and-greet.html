@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Meet &amp; Greet — Little Tides Montessori</title>
+  <title>Sign in — Meet &amp; Greet — Little Tides Montessori</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,600;0,700;0,800;1,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -38,8 +38,8 @@
     <section class="hero">
       <div class="wrap">
         <p class="hero-kicker">Saturday 5 December 2026</p>
-        <h1>Meet &amp; Greet</h1>
-        <p class="lead">At Little Tides Montessori, 61 Minerva Road North, Ballito. We would love to welcome you — please let us know you are coming so we can look out for you.</p>
+        <h1>Welcome! Please sign in</h1>
+        <p class="lead">Thanks for joining us at the Little Tides Meet &amp; Greet. Please sign in below so we know you're here.</p>
       </div>
     </section>
     <section>
@@ -66,9 +66,9 @@
             <label for="mg_children">Names and ages of children coming with you <span class="hint">(optional)</span></label>
             <textarea id="mg_children" name="children" rows="3"></textarea>
           </div>
-          <p class="hint">We will only use these details to organise this Meet &amp; Greet. See our <a href="privacy.html">privacy notice</a>.</p>
+          <p class="hint">We will only use these details for this Meet &amp; Greet. See our <a href="privacy.html">privacy notice</a>.</p>
           <div class="form-status" role="status"></div>
-          <button class="btn btn-primary" type="submit">Let us know you are coming</button>
+          <button class="btn btn-primary" type="submit">Sign in</button>
         </form>
       </div>
     </section>
@@ -104,8 +104,8 @@
   <script>
   (function () {
     var FORM_ENDPOINT = "https://littletides-apply.young-tooth-19b1.workers.dev/";
-    var THANKS = "Thank you. We have you down for the Meet & Greet and look forward to seeing you on Saturday 5 December. If you need to reach us sooner, please email info@littletides.co.za or WhatsApp 071 944 5561.";
-    var SEND_ERROR = "Sorry, something went wrong sending your sign-up. Please try again, or email info@littletides.co.za or WhatsApp 071 944 5561.";
+    var THANKS = "Thanks for signing in, enjoy the meet and greet!";
+    var SEND_ERROR = "Sorry, something went wrong signing you in. Please try again, or email info@littletides.co.za or WhatsApp 071 944 5561.";
     var form = document.getElementById("meet-and-greet-form");
     if (!form) return;
     var status = form.querySelector(".form-status");
@@ -124,6 +124,7 @@
       if (!form.reportValidity()) return;
       sending = true;
       if (submitBtn) submitBtn.disabled = true;
+      show("Signing in\u2026");
       fetch(FORM_ENDPOINT, {
         method: "POST",
         mode: "cors",
